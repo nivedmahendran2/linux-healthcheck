@@ -23,7 +23,7 @@ if [ "$SELFTEST" -eq 1 ]; then
 fi
 
 status=0; host=$(hostname 2>/dev/null || echo unknown); ts=$(date -Is 2>/dev/null || date)
-report() { [ "$JSON" -eq 0 ] && echo "$1"; }
+report() { if [ "$JSON" -eq 0 ]; then echo "$1"; fi; }
 report "== healthcheck $host $ts =="
 
 report "-- load --"; [ "$JSON" -eq 0 ] && uptime

@@ -38,3 +38,21 @@ The threshold logic has a tiny built-in check:
 ## Notes / TODO
 - tested on Ubuntu; should work on most systemd distros
 - want to add inode check + a simple mail/webhook alert
+
+## Sample output (trimmed from a real run)
+
+```
+== healthcheck fedora 2026-12-15 ==
+-- load --
+  loads average: 1.13, 1.28, 1.15
+-- memory --
+Mem: 15Gi total, 6.4Gi used, 8.9Gi available
+-- disk --
+OK disk / 5%
+OK disk /home 5%
+-- failed systemd units --
+none
+-- recent errors (journald) --
+(few systemd-udevd notes omitted)
+```
+Exit code `0` (ok).
